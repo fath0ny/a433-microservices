@@ -10,7 +10,7 @@ docker images
 docker tag item-app:v1 fath0ny/item-app:v1
 
 # 4. Login ke Docker Hub (atau GitHub Packages bila menerapkan saran keempat) via Terminal.
-docker login
+echo $PASSWORD_DOCKER_HUB | docker login -u fath0ny --password-stdin
 
 # 5. Mengunggah image ke Docker Hub (atau GitHub Packages bila menerapkan saran keempat).
 docker push fath0ny/item-app:v1

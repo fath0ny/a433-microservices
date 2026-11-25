@@ -1,20 +1,44 @@
+# 1. Menggunakan Docker Compose versi 2 atau lebih
 version: "3.7"
 
+# 2. Memiliki dua buah service: item-app dan item-db
 services:
+
+  # 2,1. item-app
   item-app:
+
+    # 2,1,1. Menggunakan image item-app dari Docker Hub (atau GitHub Packages bila menerapkan saran keempat)
     image: fath0ny/item-app:v1
+
+    # 2,1,2. Melakukan port mapping agar dapat diakses dari port 80 di host
     ports:
       - 80:8080
+    
+    # menentukan environment variable aplikasi berjalan di production dan menggunakan container item-db sebagai database host
     environment:
       - NODE_ENV=production
       - DB_HOST=item-db
+    
+    # 2,1,3. Pastikan item-app hanya berjalan setelah item-db diluncurkan
     depends_on: 
       - item-db
+    
+    # Menerapkan restart policy pada berkas docker-compose.yml agar container selalu restart ketika terhenti
+    restart: always
   
+  # 2,2. item-db
   item-db:
+
+    # 2,2,1. Menggunakan image mongo:3 dari Docker Hub
     image: mongo:3
+
+    # 2,2,2. Memakai volume bernama app-db dengan target /data/db di container
     volumes:
       - app-db:/data/db
+    
+    # Menerapkan restart policy pada berkas docker-compose.yml agar container selalu restart ketika terhenti
+    restart: always
 
+# 3. Memiliki satu buah volume bernama app-db
 volumes:
   app-db:
