@@ -1,0 +1,20 @@
+version: "3.7"
+
+services:
+  item-app:
+    image: fath0ny/item-app:v1
+    ports:
+      - 80:8080
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=item-db
+    depends_on: 
+      - item-db
+  
+  item-db:
+    image: mongo:3
+    volumes:
+      - app-db:/data/db
+
+volumes:
+  app-db:
