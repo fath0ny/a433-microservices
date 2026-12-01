@@ -1,10 +1,12 @@
 #!/bin/bash
+set -euo pipefail
 
-# 1. Build Docker image f
-docker build -t ghcr.io/fath0ny/karsajobs:latest .
+REGISTRY="ghcr.io"
+OWNER="${GITHUB_ACTOR:-fath0ny}"
+IMAGE="${REGISTRY}/${OWNER}/karsajobs"
+TAG="${TAG:-$(git rev-parse --short HEAD)}"
 
-# 2. Login ke GitHub Packages (GHCR)
-echo $GITHUB_TOKEN | docker login ghcr.io -u fath0ny --password-stdin
-
-# 3. Push image backend
-docker push ghcr.io/fath0ny/karsajobs:latest
+docker build -t "${IMAGE}:${TAG}" -t "${IMAGE}:latest" .
+echo "${GITHUB_TOKEN}" | docker login "${REGISTRY}" -u "${OWNER}" --password-stdin
+docker push "${IMAGE}:${TAG}"
+docker push "${IMAGE}:latest"
