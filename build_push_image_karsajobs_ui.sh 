@@ -1,10 +1,19 @@
 #!/bin/bash
+set -euo pipefail
 
-# 1. Build Docker image backend
-docker build -t ghcr.io/fath0ny/karsajobs-ui:latest .
+REGISTRY="ghcr.io"
+OWNER="${GITHUB_ACTOR:-fath0ny}"
+IMAGE="${REGISTRY}/${OWNER}/karsajobs-ui"
+TAG="${TAG:-$(git rev-parse --short HEAD)}"
 
-# 2. Login ke GitHub Packages (GHCR)
-echo $GITHUB_TOKEN | docker login ghcr.io -u fath0ny --password-stdin
+# 1. Build image frontend, dengan backend endpoint sebagai build-arg
+docker build \
+  --build-arg VUE_APP_BACKEND="${VUE_APP_BACKEND:-/api}" \
+  -t "${IMAGE}:${TAG}" -t "${IMAGE}:latest" .
 
-# 3. Push image backend
-docker push ghcr.io/fath0ny/karsajobs-ui:latest
+# 2. Login ke GHCR
+echo "${GITHUB_TOKEN}" | docker login "${REGISTRY}" -u "${OWNER}" --password-stdin
+
+# 3. Push kedua tag
+docker push "${IMAGE}:${TAG}"
+docker push "${IMAGE}:latest"
