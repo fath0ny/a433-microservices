@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REGISTRY="ghcr.io"
-OWNER="${GITHUB_ACTOR:-fath0ny}"
+OWNER="$(echo "${GITHUB_ACTOR:-fath0ny}" | tr '[:upper:]' '[:lower:]')"
 IMAGE="${REGISTRY}/${OWNER}/karsajobs-ui"
 TAG="${TAG:-$(git rev-parse --short HEAD)}"
 
