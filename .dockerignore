@@ -1,5 +1,10 @@
+# Dependency & log tidak perlu dikirim ke build context
 node_modules
 npm-debug.log
+
+# File environment berisi konfigurasi/rahasia; jangan dimasukkan ke image
 .env
+
+# Metadata git tidak diperlukan di dalam image
 .git
 .gitignore
