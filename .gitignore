@@ -1,1 +1,7 @@
+# =============================================================
+# .gitignore - order-service
+# Daftar file/folder yang tidak ikut di-commit ke repository.
+# =============================================================
+
+# Folder dependency Node.js; dibuat ulang dengan perintah `npm install`
 node_modules
